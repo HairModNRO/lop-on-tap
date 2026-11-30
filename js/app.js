@@ -28,6 +28,10 @@ dat('/thi-thu/:mon', man(() => import('./man-hinh/lam-bai.js')));
 dat('/lich-su', man(() => import('./man-hinh/lich-su.js')));
 dat('/xem-lai/:ma', man(() => import('./man-hinh/xem-lai.js')));
 
+dat('/on-tap', man(() => import('./man-hinh/on-tap.js')));
+dat('/on-tap/:id', man(() => import('./man-hinh/on-tap-phan.js')));
+dat('/on-tap/:id/:c', man(() => import('./man-hinh/on-tap-chuong.js')));
+
 batDau(khung, (duong) => {
   console.warn('không có màn hình cho', duong);
   di('/', { thay: true });

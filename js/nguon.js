@@ -81,6 +81,15 @@ export const layDanhMuc = () => layJson('du-lieu/danh-muc.bin');
 export const layDeThi = () => layJson('du-lieu/de-thi.bin');
 export const layNganHang = () => layJson('du-lieu/ngan-hang.bin');
 
+// Bộ ôn tập: mục lục nhỏ nạp trước, từng phần nạp khi mở. Cả bộ là vài MB chữ,
+// mà học viên mở mục Ôn tập thường chỉ để xem một chương của một môn.
+export const layMucLucOnTap = () => layJson('du-lieu/on-tap/muc-luc.bin');
+export function layPhanOnTap(id) {
+  // id đi thẳng vào đường dẫn, nên chỉ nhận đúng dạng mà bộ dựng sinh ra.
+  if (!/^[a-z0-9-]+$/.test(String(id))) return Promise.reject(new Error('Mã phần không hợp lệ'));
+  return layJson(`du-lieu/on-tap/${id}.bin`);
+}
+
 /** Tìm một bài theo mã, trong danh mục đã tải. */
 export async function timBai(id) {
   const dm = await layDanhMuc();

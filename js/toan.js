@@ -107,7 +107,7 @@ function veBang(hang) {
 }
 
 /** Một đoạn: cắt ra chữ, công thức, và các khoảng có định dạng. */
-function veDoan(noi, chu) {
+export function veDoan(noi, chu) {
   let dem = '';
   const kieu = { u: false, i: false, b: false };
 
@@ -188,18 +188,19 @@ function boc(tag, con) {
   return el;
 }
 
-function congThuc(latex) {
+/** @param {{khoi?: boolean}} tuyChon  khoi=true: công thức đứng riêng một dòng ($$…$$) */
+export function congThuc(latex, { khoi = false } = {}) {
   // Hiện ngay nguyên văn LaTeX, rồi thay bằng công thức khi KaTeX nạp xong.
   // Chờ KaTeX rồi mới vẽ gì cả thì đề bài trống trong lúc chờ; và nếu KaTeX
   // hỏng thì học viên vẫn đọc được công thức ở dạng thô, hơn là một ô rỗng.
-  const el = document.createElement('span');
+  const el = document.createElement(khoi ? 'div' : 'span');
   el.className = 'ct-tho';
   el.textContent = latex;
 
   napKatex().then(
     (katex) => {
       try {
-        katex.render(latex, el, { throwOnError: false, displayMode: false, output: 'html' });
+        katex.render(latex, el, { throwOnError: false, displayMode: khoi, output: 'html' });
         el.className = 'ct';
       } catch (e) {
         /* giữ nguyên văn */

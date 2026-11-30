@@ -10,6 +10,7 @@ export default function manHinhDanhMuc() {
       quayVe: false,
       tran: true,
       nut: [
+        nut('menu_book', 'Ôn tập', () => di('/on-tap')),
         nut('quiz', 'Bài kiểm tra', () => di('/de-thi')),
         nut('shuffle', 'Thi thử theo môn', () => di('/thi-thu')),
         nut('history', 'Lịch sử làm bài', () => di('/lich-su')),
