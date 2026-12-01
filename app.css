@@ -637,3 +637,27 @@ dialog .cuoc { justify-content: flex-end; margin-top: 16px; }
 .so-do-la .so-do-nhan { color: var(--on-surface); }
 .nhanh-0 { --nhanh: #3b82f6; } .nhanh-1 { --nhanh: #22a35a; } .nhanh-2 { --nhanh: #f08c00; } .nhanh-3 { --nhanh: #9b59d0; }
 .nhanh-4 { --nhanh: #e5484d; } .nhanh-5 { --nhanh: #12a5a5; } .nhanh-6 { --nhanh: #d6409f; } .nhanh-7 { --nhanh: #b7791f; }
+
+/* Ví dụ theo nhánh trong sơ đồ tư duy: khung nhạt viền theo màu nhánh. */
+.so-do-huy {
+  margin-left: 6px; padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 500;
+  background: color-mix(in srgb, var(--nhanh, var(--primary)) 18%, transparent); color: var(--on-surface-variant);
+}
+.vi-du-nhanh { margin: 6px 0 10px 24px; display: grid; gap: 8px; }
+.vi-du {
+  padding: 10px 12px; border-radius: 10px; font-size: 14px;
+  background: var(--surface-container); border-left: 3px solid var(--nhanh, var(--primary));
+}
+.vi-du .vi-du-nhan { font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: .5px; color: var(--nhanh, var(--primary)); margin-bottom: 4px; }
+.vi-du .van-ban { color: var(--on-surface); font-size: 14px; }
+.vi-du .lua-chon li { background: var(--surface-container-high); }
+.vi-du > button { margin-top: 6px; }
+/* Khung ví dụ nằm TRONG cây sơ đồ, nên các luật .so-do-cay ul / li::before (viền
+   trái, đường nối) lọt cả vào danh sách phương án và gạch đầu dòng của lời giải —
+   A, B, C hiện ra như lá cây. Trả chúng về như ở thẻ Bài tập. */
+.so-do-cay .vi-du ul { border-left: 0; margin-left: 0; }
+.so-do-cay .vi-du li { padding-left: 0; margin: 2px 0; }
+.so-do-cay .vi-du li::before { content: none; }
+.so-do-cay .vi-du .lua-chon { padding-left: 0; list-style: none; }
+.so-do-cay .vi-du .van-ban ul { padding-left: 22px; list-style: disc; margin: 0 0 8px; }
+.so-do-cay .vi-du .van-ban ul ul { list-style: circle; }
